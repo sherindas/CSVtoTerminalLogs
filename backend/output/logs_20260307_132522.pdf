@@ -1,0 +1,23 @@
+PDF Log Report
+Generated: 2026-03-07 13:25:22
+
+[2026-03-07 13:25:22] INFO: Processing row 1: [1 The Business Operations Survey samples businesses with six or more employees. For more information on the businesses included, see: BOS Series Data Collection  ̶  DataInfo+]
+[2026-03-07 13:25:22] INFO: Processing row 2: [2 For more information about the number of businesses in New Zealand (by industry or employment), please refer to: New Zealand business demography]
+[2026-03-07 13:25:22] INFO: Processing row 3: [3 See DataInfo+ for questionnaires, and more explaination of the definitions, inclusions and exclusions for each activity. DataInfo+]
+[2026-03-07 13:25:22] INFO: Processing row 4: [4 Business size is defined by rolling mean employment (RME). For more information on RME, see the Data Dictionary in BOS Concepts  ̶  DataInfo+]
+[2026-03-07 13:25:22] INFO: Processing row 5: [5 Results for the mining and electricity, gas, water, & waste services industries should be treated with caution due to the small numbers of businesses in these categories. ]
+[2026-03-07 13:25:22] INFO: Processing row 6: [6 Counts of businesses are randomly rounded to base 3 to protect confidentiality. As a result, actual numbers may differ from those stated. Due to rounding, some numbers may not sum to stated totals. ]
+[2026-03-07 13:25:22] INFO: Processing row 7: [7 Dollar values are rounded to nearest $1,000. As a result, actual numbers may differ from those stated. Due to rounding, some numbers may not sum to stated totals. ]
+[2026-03-07 13:25:22] INFO: Processing row 8: [8 Percentages are of total number of businesses in each business size or industry in scope of the Business Operations Survey. Percentages are based on unrounded numbers. ]
+[2026-03-07 13:25:22] INFO: Processing row 9: [9 Percentages are of total number of businesses in each business size or industry in scope of the Business Operations Survey, who undertook or funded R&D. Percentages are based on unrounded numbers. ]
+[2026-03-07 13:25:22] INFO: Processing row 10: [10 Counts of employees are graduated randomly rounded.As a result, actual numbers may differ from those stated. Due to rounding, some numbers may not sum to stated totals. ]
+[2026-03-07 13:25:22] INFO: Processing row 11: [11 Results should be treated with caution due the the subjective nature of respondent interpretation of this question. ]
+[2026-03-07 13:25:22] INFO: Processing row 12: [12 Percentages are of total number of businesses in each business size or industry in scope of the Business Operations Survey, who had an individual or business located overseas holding an ownership interest or shareholding in the business. Percentages are based on unrounded numbers. ]
+[2026-03-07 13:25:22] INFO: Processing row 13: [Symbols  ]
+[2026-03-07 13:25:22] INFO: Processing row 14: [. Data not applicable or not data available ]
+[2026-03-07 13:25:22] INFO: Processing row 15: [C Confidentail ]
+[2026-03-07 13:25:22] INFO: Processing row 16: [R Revised ]
+[2026-03-07 13:25:22] INFO: Processing row 17: [  ]
+[2026-03-07 13:25:22] INFO: Processing row 18: [Note: The data collected refers to the most recent completed financial year of the business.  ]
+[2026-03-07 13:25:22] INFO: Processing row 19: [  ]
+[2026-03-07 13:25:22] INFO: Processing row 20: [Source: Stats NZ  ]

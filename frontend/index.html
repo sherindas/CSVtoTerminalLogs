@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSV Log Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        .btn-primary { background-color: #007bff; color: white; }
+        .btn-success { background-color: #28a745; color: white; }
+        .btn:disabled { background-color: #6c757d; cursor: not-allowed; }
+        .status {
+            padding: 12px;
+            border-radius: 4px;
+            margin: 16px 0;
+        }
+        .status.success { background-color: #d4edda; color: #155724; }
+        .status.error { background-color: #f8d7da; color: #721c24; }
+        .hidden { display: none; }
+        input[type="file"] { margin: 10px 0; }
+        .format-selector { margin: 16px 0; }
+        .format-selector label { margin-right: 16px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>CSV Log Generator</h1>
+        
+        <div class="container">
+            <h2>Upload CSV File</h2>
+            <input type="file" id="csvFile" accept=".csv">
+            <button class="btn btn-primary" onclick="uploadFile()">Upload File</button>
+            <div id="uploadStatus" class="status hidden"></div>
+        </div>
+
+        <div class="container" id="generateSection" style="display: none;">
+            <h2>Generate Logs</h2>
+            <div class="format-selector">
+                <label><input type="radio" name="format" value="txt" checked> TXT Format</label>
+                <label><input type="radio" name="format" value="pdf"> PDF Format</label>
+            </div>
+            <button class="btn btn-success" onclick="generateLogs()">Generate Logs</button>
+            <div id="generateStatus" class="status hidden"></div>
+            <div id="downloadSection" style="display: none; margin-top: 16px;">
+                <button class="btn btn-primary" onclick="downloadFile()">Download Generated File</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let uploadedFilename = '';
+        let downloadUrl = '';
+        const apiUrl = 'http://localhost:8080/api';
+
+        function showStatus(elementId, message, isSuccess) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.className = `status ${isSuccess ? 'success' : 'error'}`;
+            element.classList.remove('hidden');
+        }
+
+        function hideStatus(elementId) {
+            document.getElementById(elementId).classList.add('hidden');
+        }
+
+        async function uploadFile() {
+            const fileInput = document.getElementById('csvFile');
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                showStatus('uploadStatus', 'Please select a file first', false);
+                return;
+            }
+
+            if (!file.name.endsWith('.csv')) {
+                showStatus('uploadStatus', 'Please select a valid CSV file', false);
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('csvfile', file);
+
+            try {
+                const response = await fetch(`${apiUrl}/upload`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+                
+                if (response.ok) {
+                    uploadedFilename = result.filename;
+                    showStatus('uploadStatus', result.message, true);
+                    document.getElementById('generateSection').style.display = 'block';
+                } else {
+                    showStatus('uploadStatus', 'Upload failed: ' + result.error, false);
+                }
+            } catch (error) {
+                showStatus('uploadStatus', 'Upload failed: ' + error.message, false);
+            }
+        }
+
+        async function generateLogs() {
+            if (!uploadedFilename) {
+                showStatus('generateStatus', 'Please upload a file first', false);
+                return;
+            }
+
+            const format = document.querySelector('input[name="format"]:checked').value;
+            
+            try {
+                const response = await fetch(`${apiUrl}/generate-logs`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        filename: uploadedFilename,
+                        format: format
+                    })
+                });
+
+                const result = await response.json();
+                
+                if (response.ok) {
+                    downloadUrl = `http://localhost:8080${result.download_url}`;
+                    showStatus('generateStatus', result.message, true);
+                    document.getElementById('downloadSection').style.display = 'block';
+                } else {
+                    showStatus('generateStatus', 'Generation failed: ' + result.error, false);
+                }
+            } catch (error) {
+                showStatus('generateStatus', 'Generation failed: ' + error.message, false);
+            }
+        }
+
+        function downloadFile() {
+            if (downloadUrl) {
+                window.open(downloadUrl, '_blank');
+            }
+        }
+    </script>
+</body>
+</html>

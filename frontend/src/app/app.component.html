@@ -1,0 +1,68 @@
+<div class="container">
+  <h1>{{ title }}</h1>
+  
+  <div class="card">
+    <h2>Upload CSV File</h2>
+    
+    <div class="file-input">
+      <input 
+        type="file" 
+        accept=".csv" 
+        (change)="onFileSelected($event)"
+        [disabled]="isUploading">
+      
+      <button 
+        class="btn btn-primary" 
+        (click)="uploadFile()"
+        [disabled]="!selectedFile || isUploading">
+        {{ isUploading ? 'Uploading...' : 'Upload File' }}
+      </button>
+    </div>
+
+    <div *ngIf="status.message" 
+         class="status" 
+         [class.success]="status.type === 'success'"
+         [class.error]="status.type === 'error'">
+      {{ status.message }}
+    </div>
+  </div>
+
+  <div class="card" *ngIf="uploadedFilename">
+    <h2>Generate Logs</h2>
+    
+    <div class="format-selector">
+      <label>
+        <input 
+          type="radio" 
+          name="format" 
+          value="txt" 
+          [(ngModel)]="selectedFormat">
+        TXT Format
+      </label>
+      
+      <label>
+        <input 
+          type="radio" 
+          name="format" 
+          value="pdf" 
+          [(ngModel)]="selectedFormat">
+        PDF Format
+      </label>
+    </div>
+
+    <button 
+      class="btn btn-success" 
+      (click)="generateLogs()"
+      [disabled]="isGenerating">
+      {{ isGenerating ? 'Generating...' : 'Generate Logs' }}
+    </button>
+
+    <div *ngIf="downloadUrl" style="margin-top: 16px;">
+      <button 
+        class="btn btn-primary" 
+        (click)="downloadFile()">
+        Download Generated File
+      </button>
+    </div>
+  </div>
+</div>
